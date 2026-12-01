@@ -90,6 +90,10 @@
     box-shadow:0 6px 14px rgba(0,0,0,.35); position:relative; text-shadow:none;
   }
   .icon.locked{opacity:.45; cursor:default}
+  @media (max-width:560px){
+    .icons{flex-direction:row; flex-wrap:wrap; width:auto; gap:16px 6px}
+    .icon{width:calc((100% - 18px)/4)}
+  }
   .icon .badge{
     position:absolute; top:-7px; right:-7px; min-width:21px; height:21px; padding:0 5px;
     background:#e8452c; color:#fff; border-radius:99px; font-size:12px; font-weight:800;
@@ -181,7 +185,7 @@
     <button class="btn start" id="btnStart">制作をはじめる</button>
     <button class="btn startsub" id="btnContinue" style="display:none">つづきから</button>
   </div>
-  <div class="ver">WORLD ENHANCER v0.17</div>
+  <div class="ver">WORLD ENHANCER v0.18</div>
 </section>
 
 <!-- ================= game (desktop) ================= -->
