@@ -185,7 +185,7 @@
     <button class="btn start" id="btnStart">制作をはじめる</button>
     <button class="btn startsub" id="btnContinue" style="display:none">つづきから</button>
   </div>
-  <div class="ver">WORLD ENHANCER v0.18</div>
+  <div class="ver">WORLD ENHANCER v0.19</div>
 </section>
 
 <!-- ================= game (desktop) ================= -->
@@ -1829,7 +1829,8 @@ if(stage.step === "idle") ctx.fillText("コマンド「まかせる」で実行�
 else if(stage.step === "watch") ctx.fillText("怪しい手順で「とめる」を押してください", 24, 306);
 }
 function refreshCanvas(){
-var q = curQuest();
+/* 納品直後は、納品した仕事の完成状態を表示し続ける（次の仕事の写真に切り替えない） */
+var q = (stage && stage.finished) ? stage.q : curQuest();
 if(!q){ ctx.drawImage(PH.q4.canvas, 0, 0); return;}
 if(!stage || stage.q!== q){ if(q.photo) ctx.drawImage(q.photo().canvas, 0, 0); else drawArtboard(); return;}
 if(q.type === "cutfill"){
